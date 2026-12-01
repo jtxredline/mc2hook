@@ -70,11 +70,19 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
+  <!-- Release builds copy dinput8.dll to Mc2GameDir after linking. Set it in mc2hook.local.props
+       (git-ignored; copy mc2hook.local.props.template). Without it nothing is copied; the build stays in
+       the solution's Release folder. -->
+  <Import Project="$(MSBuildThisFileDirectory)mc2hook.local.props" Condition="Exists('$(MSBuildThisFileDirectory)mc2hook.local.props')" />
+  <PropertyGroup>
+    <Mc2GameDir Condition="'$(Mc2GameDir)' != '' And !HasTrailingSlash('$(Mc2GameDir)')">$(Mc2GameDir)\</Mc2GameDir>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <IncludePath>$(MSBuildProjectDirectory);$(IncludePath)</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <IncludePath>$(MSBuildProjectDirectory);$(IncludePath)</IncludePath>
+    <TargetName>dinput8</TargetName>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -114,8 +122,11 @@
       <EnableUAC>false</EnableUAC>
       <AdditionalDependencies>dbghelp.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalOptions>/pdbaltpath:%_PDB% %(AdditionalOptions)</AdditionalOptions>
-      <OutputFile>D:\MC\MC2\Midnight Club 2 BugTest\dinput8.dll</OutputFile>
     </Link>
+    <PostBuildEvent Condition="'$(Mc2GameDir)' != ''">
+      <Command>copy /Y "$(TargetPath)" "$(Mc2GameDir)"</Command>
+      <Message>Deploying $(TargetFileName) to $(Mc2GameDir)</Message>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
@@ -132,6 +143,9 @@
       <EnableUAC>false</EnableUAC>
     </Link>
   </ItemDefinitionGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <TargetName>dinput8</TargetName>
+  </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
@@ -149,8 +163,11 @@
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <EnableUAC>false</EnableUAC>
-      <OutputFile>D:\MC\MC2\Midnight Club 2 Test2\dinput8.dll</OutputFile>
     </Link>
+    <PostBuildEvent Condition="'$(Mc2GameDir)' != ''">
+      <Command>copy /Y "$(TargetPath)" "$(Mc2GameDir)"</Command>
+      <Message>Deploying $(TargetFileName) to $(Mc2GameDir)</Message>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="age\age.h" />

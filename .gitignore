@@ -1042,3 +1042,8 @@ dkms.conf
 # Raspberry Pi Pico disassembler file
 *.dis
 .claude
+
+##### mc2hook
+# per-machine deploy target (see mc2hook.local.props.template)
+mc2hook/mc2hook/mc2hook.local.props
+*.vcxproj.user
