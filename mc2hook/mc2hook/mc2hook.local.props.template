@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Per-machine deploy target for mc2hook. Copy this file to mc2hook.local.props (git-ignored) next
+     to mc2hook.vcxproj and point Mc2GameDir at your game folder; Release builds copy dinput8.dll there after linking. -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Mc2GameDir>C:\Your\Path\To\Midnight Club II\</Mc2GameDir>
+  </PropertyGroup>
+</Project>
