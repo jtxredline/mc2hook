@@ -431,12 +431,11 @@ void REHandler::Install()
     //        cb::call(0x40531B),
     //    });
 
-    // TODO: Still buggy, cars invincible, can't steal flags, etc.
-    //// mcPlayerFactory / aiOpponentFactory / vehFactory
-    //InstallCallback("mcPlayerFactory::Construct()", "mcPlayerFactory::Construct()",
-    //    &mcPlayerFactory::Construct, {
-    //        cb::call(0x468A41),
-    //    });
+    // mcPlayerFactory / aiOpponentFactory / vehFactory
+    InstallCallback("mcPlayerFactory::Construct()", "mcPlayerFactory::Construct()",
+        &mcPlayerFactory::Construct, {
+            cb::call(0x468A41),
+        });
 
     InstallCallback("aiOpponentFactory::Construct()", "aiOpponentFactory::Construct()",
         &aiOpponentFactory::Construct, {
