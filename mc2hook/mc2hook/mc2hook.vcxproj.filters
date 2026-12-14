@@ -91,7 +91,7 @@
     <ClCompile Include="handlers\zipInitHandler.cpp" />
     <ClCompile Include="handlers\InitHandler.cpp" />
     <ClCompile Include="mcgame\ui\asyncio.cpp" />
-    <ClCompile Include="handlers\OpenSpyHandler.cpp" />
+    <ClCompile Include="handlers\GameSpyHandler.cpp" />
     <ClCompile Include="age\mcgame\mcdata.cpp" />
     <ClCompile Include="age\mcgame\mcconfig.cpp" />
     <ClCompile Include="veh_base\model.cpp" />
@@ -268,7 +268,7 @@
     <ClInclude Include="mc2hook\mc2hook_util.h" />
     <ClInclude Include="mcgame\ui\asyncio.h" />
     <ClInclude Include="mcgame\ui\carstats.h" />
-    <ClInclude Include="handlers\OpenSpyHandler.h" />
+    <ClInclude Include="handlers\GameSpyHandler.h" />
     <ClInclude Include="mcgame\ui\group.h" />
     <ClInclude Include="mcgame\ui\iconbase.h" />
     <ClInclude Include="mcgame\ui\mainmenu.h" />

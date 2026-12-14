@@ -1,7 +1,7 @@
 #pragma once
 #include <mc2hook\mc2hook.h>
 
-class OpenSpyHandler
+class GameSpyHandler
 {
 public:
     static void Install();

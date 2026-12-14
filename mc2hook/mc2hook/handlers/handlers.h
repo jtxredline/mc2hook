@@ -5,7 +5,7 @@
 #include <handlers/PrinterHandler.h>
 #include <handlers/FontCrashFixHandler.h>
 #include <handlers/RemoveForcedArgsHandler.h>
-#include <handlers/OpenSpyHandler.h>
+#include <handlers/GameSpyHandler.h>
 #include <handlers/ChatHandler.h>
 
 #include <handlers/CustomVehicleHandler.h>
@@ -67,7 +67,7 @@ static void InstallMainHandlers()
     InstallHandler<zipEnumHandler>("ZIP Enum Handler");
     InstallHandler<RemoveForcedArgsHandler>("Remove Forced Args Handler");
     InstallHandler<FontCrashFixHandler>("Font Crash Fix");
-    InstallHandler<OpenSpyHandler>("OpenSpy Handler");
+    InstallHandler<GameSpyHandler>("GameSpy Handler");
     InstallHandler<ChatHandler>("Chat Handler");
     InstallHandler<InitHandler>("Game Init Handler");
     InstallHandler<ReflectionFidelityHandler>("Reflection Fidelity Handller");
