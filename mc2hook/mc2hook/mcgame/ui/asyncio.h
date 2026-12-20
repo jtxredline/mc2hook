@@ -140,6 +140,8 @@ public:
     bool IsVehicleLoaded(int index) const
     {
         //Warningf("isVehicleLoaded %i", index);
+        if (index < 0 || index >= 512 || !m_expanded_vehresources[index])
+            return false;
         return m_expanded_vehresources[index]->IsLoaded();
     }
 
@@ -170,8 +172,8 @@ public:
     void* GetVehicle(int index, int a3)
     {
         //Warningf("GetVehicle %i", index);
-        if (!m_expanded_vehresources[index])
-            return false;
+        if (index < 0 || index >= 512 || !m_expanded_vehresources[index])
+            return nullptr;
 
         m_expanded_vehresources[index]->UnkMdlFunc(a3);
         return m_expanded_vehresources[index]->GetReturnPtr(); // ?
@@ -179,8 +181,8 @@ public:
 
     int GetVehicleColorCount(int index)
     {
-        if (!m_expanded_vehresources[index])
-            return false;
+        if (index < 0 || index >= 512 || !m_expanded_vehresources[index])
+            return 0;
         int colors = m_expanded_vehresources[index]->GetColorCount();
         return (colors == 0) ? 1 : colors;
     }

@@ -89,13 +89,39 @@ void* CustomVehicleHandler::carstats_GetEquipmentIcon()
     return hook::Thunk<0x448670>::Call<void*>(this); // call mcFeCarStats::GetEquipmentIcon
 }
 
+void CustomVehicleHandler::carstats_UpdateHook()
+{
+    // mcFeCarStats::Update (0x448810) indexes its 32-entry stats table at +0x124 using the selected vehicle variable
+    // at +0x608 (read via 0x55E940). Skip and clear cached fade/nitro fields for indices >= 32 so out-of-bounds values
+    // from the sponsor table (+0x4A8) cannot persist into Draw (0x448FA0) and overflow its 4-wchar_t stack buffer.
+    CustomVehicleHandler* const vehicleVar = *getPtr<CustomVehicleHandler*>(this, 0x608);
+    const int selected = vehicleVar ? hook::Thunk<0x55E940>::ThisCall<int>(vehicleVar) : -1;
+    if (selected < -1 || selected >= 32)
+    {
+        hook::Thunk<0x55F0B0>::Call<void>(this);
+        *getPtr<int32_t>(this, 0x64) = -1;
+        *getPtr<int32_t>(this, 0x68) = -1;
+        memset(getPtr<uint8_t>(this, 0xFC), 0, 0x24);
+        return;
+    }
+
+    hook::Thunk<0x448810>::Call<void>(this); // call mcFeCarStats::Update
+}
+
 void CustomVehicleHandler::carstats_DrawHook()
 {
-    // Prevent drawing when either blend index is >= 32
+    // Prevent drawing when either blend index is out of the 32-slot table
     int selected_vehicle_index_a = *getPtr<int32_t>(this, 0x64); // mcFeCarStats::selected_vehicle_index_a
     int selected_vehicle_index_b = *getPtr<int32_t>(this, 0x68); // mcFeCarStats::selected_vehicle_index_b
-    if (selected_vehicle_index_a >= 32 || selected_vehicle_index_b >= 32)
+    if (selected_vehicle_index_a < 0 || selected_vehicle_index_a >= 32 || selected_vehicle_index_b >= 32)
         return;
+
+    // Displayed nitrous count (+0x11C) is formatted into a 4-wchar_t stack buffer in 0x448FA0 (0x449206).
+    int32_t& nitroCount = *getPtr<int32_t>(this, 0x11C);
+    if (nitroCount < 0)
+        nitroCount = 0;
+    else if (nitroCount > 999)
+        nitroCount = 999;
 
     hook::Thunk<0x448FA0>::Call<void>(this); // call mcFeCarStats::Draw
 }
@@ -204,6 +230,7 @@ void CustomVehicleHandler::Install()
    );
 
    // mcFeCarStats related
+   InstallVTableHook("CustomVehicleHandler (7u)", &carstats_UpdateHook, {0x6392BC});
    InstallVTableHook("CustomVehicleHandler (7)", &carstats_DrawHook, {0x6392C0});
 
    InstallCallback("CustomVehicleHandler (8)", "Custom vehicle test: Prevent overflowing mcFeCarStats (TODO: rewrite mcFeCarStats too with more slots)",
